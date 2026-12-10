@@ -3,39 +3,28 @@ using TM.Common.Utils;
 
 namespace TM.Common.EntityFrameworkCore.Models.Dtos
 {
-    public record ResponseDto
+    public record ResponseDto<T>
     {
-        public object? Result { get; set; } = null;
+        public T? Result { get; set; } = default;
         public bool IsSuccess { get; set; } = true;
         public string Message { get; set; } = string.Empty;
         public string SessionId { get; set; } = Security.GenerateExtendedGuid(string.Empty, 2);
         public string Code { get; set; }
-    }
 
-    public record ResponseDto<T> : ResponseDto
-    {
-        public new T? Result
-        {
-            get => (T?)base.Result;
-            set => base.Result = value;
-        }
-
-        public static ResponseDto Nothing()
+        public static ResponseDto<T> Nothing()
         {
             return new()
             {
-                Result = default(T),
                 IsSuccess = false,
                 Message = string.Empty,
                 Code = "204"
             };
         }
 
-        public static ResponseDto Bad(string message)
+        public static ResponseDto<T> Bad(string message)
         {
             return new() 
             {
-                Result = default(T),
                 IsSuccess = false,
                 Message = message,
                 Code = "400"
@@ -46,14 +35,13 @@ namespace TM.Common.EntityFrameworkCore.Models.Dtos
         {
             return new()
             {
-                Result = default(T),
                 IsSuccess = true,
                 Message = message,
                 Code = "500"
             };
         }
 
-        public static ResponseDto Ok(string message, T data)
+        public static ResponseDto<T> Ok(string message, T data)
         {
             return new()
             {
