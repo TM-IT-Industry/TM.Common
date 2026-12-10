@@ -7,7 +7,7 @@
 		
 		<!-- NuGet Package Metadata -->
 		<PackageId>TM.Common.EntityFrameworkCore</PackageId>
-		<Version>1.0.10</Version>
+		<Version>1.0.2</Version>
 		<VersionSuffix>alpha</VersionSuffix>
 		<Title>TM Common.EntityFrameworkCore</Title>
 		<Description>A collection of common entity framework core models, methods and base entities for TM applications</Description>
@@ -25,6 +25,7 @@
 
 	<ItemGroup>
 	  <ProjectReference Include="..\TM.Common.Constants\TM.Common.Constants.csproj" />
+	  <ProjectReference Include="..\TM.Common.Utils\TM.Common.Utils.csproj" />
 	</ItemGroup>
 
 </Project>
